@@ -1,50 +1,53 @@
-import React from "react";
-import GradientHeading from "./GradientHeading";
-import { FaEnvelope, FaPhone, FaLinkedin, FaGithub, FaWhatsapp } from "react-icons/fa";
-import { motion } from "framer-motion";
+import { useState } from "react";
+import { FaCheck, FaCopy, FaEnvelope } from "react-icons/fa";
+import Section, { Reveal } from "./Section";
+import { SocialLinks } from "./Links";
+import { contact } from "../data/portfolio";
 
-const Contact: React.FC = () => {
+export default function Contact() {
+  const [copied, setCopied] = useState(false);
+
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(contact.email);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
+    } catch {
+      window.location.href = `mailto:${contact.email}`;
+    }
+  };
+
   return (
-    <section id="contact" className="bg-bg text-text py-20 px-6">
-      <div className="max-w-3xl mx-auto text-center">
-        <GradientHeading
-          size="text-4xl"
-          gradient=" bg-gradient-to-r from-pink-500 to-yellow-400"
-          className="mb-6"
-        >
-          Let's Connect
-        </GradientHeading>
-
-        <p className="text-lg mb-8">
-          Whether you have a project in mind, want to collaborate, or just say hi —<br />
-          <span className="bg-gradient-to-r from-pink-500 to-green-400 bg-clip-text text-transparent font-bold"> feel free to reach out!</span>
+    <Section id="contact" title="Let's Connect" eyebrow="Say hello" tone="sunset">
+      <Reveal className="mx-auto max-w-2xl text-center">
+        <p className="text-lg">
+          Whether you have a project in mind, want to collaborate, or just want to say hi —{" "}
+          <span className="bg-linear-to-r from-pink-500 to-emerald-400 bg-clip-text font-bold text-transparent">
+            feel free to reach out!
+          </span>
         </p>
 
-        <div className="flex flex-row gap-5 justify-center">
-          <a href="mailto:at03163@gmail.com" aria-label="Email" className="p-3 rounded-full text-pink-500 text-2xl bg-white/20 dark:bg-[#223369] transition-transform hover:scale-110">
-            <FaEnvelope />
+        <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+          <a
+            href={`mailto:${contact.email}`}
+            className="inline-flex items-center gap-2 rounded-xl bg-linear-to-r from-pink-500 to-orange-400 px-6 py-3 font-display font-bold text-white shadow-lg shadow-pink-500/25 transition hover:scale-[1.03]"
+          >
+            <FaEnvelope aria-hidden /> {contact.email}
           </a>
-          <a href="tel:+918449974297" aria-label="Phone" className="p-3 rounded-full text-green-500 text-2xl bg-white/20 dark:bg-[#223369] transition-transform hover:scale-110">
-            <FaPhone />
-          </a>
-          <a href="https://wa.me/+918445537711" className="p-3 rounded-full text-green-500 text-2xl bg-white/20 dark:bg-[#223369] transition-transform hover:scale-110">
-            <FaWhatsapp />
-          </a>
+          <button
+            type="button"
+            onClick={copyEmail}
+            className="inline-flex items-center gap-2 rounded-xl border border-border bg-surface px-4 py-3 text-sm font-semibold text-heading transition hover:border-accent hover:text-accent"
+          >
+            {copied ? <FaCheck aria-hidden className="text-emerald-500" /> : <FaCopy aria-hidden />}
+            <span aria-live="polite">{copied ? "Copied!" : "Copy email"}</span>
+          </button>
         </div>
 
-        <div className="flex flex-row gap-5 justify-center">
-          <a href="https://linkedin.com/in/abhishektiwari016" target="_blank" rel="noopener noreferrer"
-            className="rounded-full bg-white/20 dark:bg-[#223369] p-3 text-2xl text-blue-400 hover:scale-110 transition">
-            <FaLinkedin />
-          </a>
-          <a href="https://github.com/abhishek-tiwari-016" target="_blank" rel="noopener noreferrer"
-            className="rounded-full bg-white/20 dark:bg-[#223369] p-3 text-2xl text-gray-800 dark:text-gray-200 hover:scale-110 transition">
-            <FaGithub />
-          </a>
+        <div className="mt-10">
+          <SocialLinks size="lg" />
         </div>
-      </div>
-    </section>
+      </Reveal>
+    </Section>
   );
-};
-
-export default Contact;
+}

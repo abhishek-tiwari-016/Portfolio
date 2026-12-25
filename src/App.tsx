@@ -1,34 +1,39 @@
-import React from "react";
+import { MotionConfig } from "framer-motion";
+import NavBar from "./components/NavBar";
 import Hero from "./components/Hero";
 import About from "./components/About";
-import Projects from "./components/Projects";
-import Contact from "./components/Contact";
-import NavBar from "./components/NavBar";
+import Experience from "./components/Experience";
 import Skills from "./components/Skills";
+import Projects from "./components/Projects";
 import Publications from "./components/Publications";
-import Educations from "./components/Educations";
-import { motion } from "framer-motion";
+import Education from "./components/Education";
+import Recommendations from "./components/Recommendations";
+import Contact from "./components/Contact";
+import Footer from "./components/Footer";
 
-const App: React.FC = () => {
+export default function App() {
   return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 0.3 }}
-    >
+    // reducedMotion="user" disables transform animations when the OS asks for it.
+    <MotionConfig reducedMotion="user">
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-lg focus:bg-surface focus:px-4 focus:py-2"
+      >
+        Skip to content
+      </a>
       <NavBar />
-      <main>
+      <main id="main">
         <Hero />
         <About />
+        <Experience />
         <Skills />
         <Projects />
         <Publications />
-        <Educations />
+        <Education />
+        <Recommendations />
         <Contact />
-        {/* Other sections go here */}
       </main>
-    </motion.div>
+      <Footer />
+    </MotionConfig>
   );
-};
-
-export default App;
+}

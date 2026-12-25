@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Abhishek Tiwari — Software Engineer</title>
+    <meta
+      name="description"
+      content="Abhishek Tiwari — Software Engineer building scalable distributed systems with Go, Node.js, React and Kubernetes."
+    />
+    <meta name="author" content="Abhishek Tiwari" />
+    <meta name="theme-color" content="#0b1020" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Abhishek Tiwari — Software Engineer" />
+    <meta
+      property="og:description"
+      content="Full Stack · Cloud · System Design. Distributed systems with Go, Node.js, React and Kubernetes."
+    />
+    <meta property="og:url" content="https://abhishek-tiwari-016.github.io/Portfolio/" />
+    <meta name="twitter:card" content="summary" />
+
+    <!-- Apply saved / system theme before first paint to avoid a flash. -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("theme");
+          var dark = saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.classList.toggle("dark", dark);
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <noscript>This portfolio needs JavaScript enabled.</noscript>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

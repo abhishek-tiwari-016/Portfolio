@@ -1,21 +1,18 @@
-import React, { useEffect, useState } from "react";
+import { FaMoon, FaSun } from "react-icons/fa";
+import { useTheme } from "../hooks/useTheme";
 
-const ThemeToggle: React.FC = () => {
-  const [dark, setDark] = useState(false);
-
-  useEffect(() => {
-    document.documentElement.classList.toggle("dark", dark);
-  }, [dark]);
-
+export default function ThemeToggle() {
+  const { theme, toggle } = useTheme();
+  const dark = theme === "dark";
   return (
     <button
-      onClick={() => setDark(!dark)}
-      className="ml-4 p-2 rounded-full bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 hover:scale-105 transition"
-      aria-label="Toggle Theme"
+      type="button"
+      onClick={toggle}
+      aria-label={dark ? "Switch to light theme" : "Switch to dark theme"}
+      title={dark ? "Light theme" : "Dark theme"}
+      className="grid h-9 w-9 place-items-center rounded-full border border-border bg-surface text-heading transition hover:scale-105 hover:text-accent"
     >
-      {dark ? "🌙" : "☀️"}
+      {dark ? <FaSun className="text-amber-400" /> : <FaMoon className="text-violet-500" />}
     </button>
   );
-};
-
-export default ThemeToggle;
+}

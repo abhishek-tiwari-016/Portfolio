@@ -1,25 +1,25 @@
-import React from "react";
+import type { ElementType, ReactNode } from "react";
+import { tones, type Tone } from "../data/tones";
 
-interface Props {
-  children: React.ReactNode;
-  size?: string;
-  gradient?: string;
+type Props = {
+  children: ReactNode;
+  tone?: Tone;
+  as?: ElementType;
   className?: string;
-}
-
-const GradientHeading: React.FC<Props> = ({
-  children,
-  size = "text-5xl",
-  gradient = "bg-gradient-to-r from-pink-500 via-red-500 to-yellow-500",
-  className = "",
-}) => {
-  return (
-    <h2
-      className={`font-abhi font-black ${size} bg-clip-text text-transparent ${gradient} ${className}`}
-    >
-      {children}
-    </h2>
-  );
+  /** slowly shift the gradient */
+  animated?: boolean;
+  id?: string;
 };
 
-export default GradientHeading;
+export default function GradientHeading({ children, tone = "sunset", as: Tag = "h2", className = "", animated, id }: Props) {
+  return (
+    <Tag
+      id={id}
+      className={`inline-block font-display font-black tracking-tight bg-clip-text text-transparent ${tones[tone].gradient} ${
+        animated ? "bg-[length:200%_200%] animate-gradient-x" : ""
+      } ${className}`}
+    >
+      {children}
+    </Tag>
+  );
+}

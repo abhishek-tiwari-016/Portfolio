@@ -1,19 +1,83 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Rubik", "Inter Variable", ui-sans-serif, sans-serif;
+
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-border: var(--border);
+  --color-heading: var(--heading);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+
+  --animate-gradient-x: gradient-x 6s ease-in-out infinite;
+  --animate-progress: progress var(--fact-duration, 5s) linear forwards;
+
+  @keyframes gradient-x {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+  @keyframes progress {
+    from { width: 0%; }
+    to { width: 100%; }
+  }
+}
 
 :root {
-  --color-bg: #ffffff;
-  --color-surface: #f9fafb;
-  --color-heading: #111827;
-  --color-text: #374151;
-  --color-accent: #f43f5e;
+  --bg: #ffffff;
+  --surface: #f8fafc;
+  --border: #e2e8f0;
+  --heading: #0f172a;
+  --text: #334155;
+  --muted: #64748b;
+  --accent: #db2777;
+  color-scheme: light;
 }
 
 .dark {
-  --color-bg: #0f172a;
-  --color-surface: #1e293b;
-  --color-heading: #f8fafc;
-  --color-text: #e2e8f0;
-  --color-accent: #f472b6;
+  --bg: #0b1020;
+  --surface: #131a2e;
+  --border: #243049;
+  --heading: #f8fafc;
+  --text: #cbd5e1;
+  --muted: #94a3b8;
+  --accent: #f472b6;
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    @apply bg-bg text-text font-sans antialiased transition-colors duration-300;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-accent rounded-md;
+  }
+  ::selection {
+    @apply bg-pink-500/25;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Soft colorful glow behind the hero */
+.hero-glow {
+  background:
+    radial-gradient(40rem 40rem at 15% 20%, rgb(236 72 153 / 0.14), transparent 60%),
+    radial-gradient(36rem 36rem at 85% 30%, rgb(56 189 248 / 0.14), transparent 60%),
+    radial-gradient(30rem 30rem at 50% 90%, rgb(245 158 11 / 0.12), transparent 60%);
 }

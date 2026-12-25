@@ -1,42 +1,50 @@
-import React from "react";
-import GradientHeading from "./GradientHeading";
+import { FaAward, FaExternalLinkAlt, FaFileAlt } from "react-icons/fa";
+import Section, { Reveal } from "./Section";
+import { awards, publications } from "../data/portfolio";
 
-const publication = {
-  title: "Multimodal Data Fusion Framework for Fake News Detection",
-  venue: "IEEE INDICON 2023",
-  doi: "https://ieeexplore.ieee.org/document/10039737",
-  summary:
-    "This paper presents a novel data fusion approach combining textual and visual modalities for fake news detection. It leverages ensemble learning and NLP pipelines.",
-};
-
-const Publications: React.FC = () => {
+export default function Publications() {
   return (
-    <section id="publications" className="bg-bg text-text py-20 px-6">
-      <div className="max-w-5xl mx-auto">
-        <GradientHeading
-          size="text-4xl"
-          gradient="bg-gradient-to-r from-cyan-500 to-blue-400"
-          className="mb-10 text-center"
-        >
-          Publications
-        </GradientHeading>
-
-        <div className="bg-surface p-6 rounded-2xl shadow-md">
-          <h3 className="text-heading text-xl font-abhi mb-2">{publication.title}</h3>
-          <p className="text-sm text-text mb-2 italic">{publication.venue}</p>
-          <p className="text-base text-text mb-4">{publication.summary}</p>
-          <a
-            href={publication.doi}
-            className="text-sm text-accent underline"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            View Paper →
-          </a>
+    <Section id="publications" title="Research & Recognition" eyebrow="Publications and awards" tone="citrus" className="bg-surface/50">
+      <div className="grid gap-8 lg:grid-cols-5">
+        <div className="space-y-6 lg:col-span-3">
+          {publications.map((pub) => (
+            <Reveal key={pub.title}>
+              <article className="h-full rounded-3xl border border-border bg-bg p-6 shadow-sm md:p-8">
+                <p className="inline-flex items-center gap-2 text-sm font-semibold text-amber-600 dark:text-amber-400">
+                  <FaFileAlt aria-hidden /> {pub.venue}
+                </p>
+                <h3 className="mt-2 font-display text-2xl font-bold text-heading">{pub.title}</h3>
+                <p className="mt-3 leading-relaxed">{pub.summary}</p>
+                <a
+                  href={pub.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-5 inline-flex items-center gap-2 rounded-xl bg-linear-to-r from-orange-500 to-amber-400 px-4 py-2 text-sm font-bold text-white shadow-md transition hover:scale-[1.03]"
+                >
+                  View paper <FaExternalLinkAlt aria-hidden className="h-3 w-3" />
+                </a>
+              </article>
+            </Reveal>
+          ))}
         </div>
-      </div>
-    </section>
-  );
-};
 
-export default Publications;
+        <Reveal delay={0.1} className="lg:col-span-2">
+          <div className="h-full rounded-3xl border border-border bg-bg p-6 shadow-sm md:p-8">
+            <h3 className="mb-4 font-display text-xl font-bold text-heading">Awards</h3>
+            <ul className="space-y-4">
+              {awards.map((a) => (
+                <li key={a.title} className="flex gap-3">
+                  <FaAward aria-hidden className="mt-1 shrink-0 text-amber-500" />
+                  <div>
+                    <p className="font-semibold text-heading">{a.title}</p>
+                    <p className="text-sm text-muted">{a.detail}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </Reveal>
+      </div>
+    </Section>
+  );
+}

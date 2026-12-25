@@ -41,6 +41,21 @@ describe("Portfolio", () => {
 });
 
 describe("Recommendations", () => {
+  it("navigates the carousel with buttons and arrow keys", async () => {
+    const { recommendations } = await import("./data/portfolio");
+    if (recommendations.length < 2) return;
+    renderApp();
+    const carousel = screen.getByRole("region", { name: /recommendations from colleagues/i });
+    const current = () => carousel.querySelector('[aria-current="true"]')?.getAttribute("aria-label");
+    expect(current()).toContain(recommendations[0].name);
+    fireEvent.click(screen.getByRole("button", { name: /next recommendation/i }));
+    expect(current()).toContain(recommendations[1].name);
+    fireEvent.keyDown(carousel, { key: "ArrowLeft" });
+    expect(current()).toContain(recommendations[0].name);
+    fireEvent.click(screen.getByRole("button", { name: /previous recommendation/i }));
+    expect(current()).toContain(recommendations[recommendations.length - 1].name);
+  });
+
   it("never ships sample recommendations in a production build", async () => {
     vi.stubEnv("DEV", false);
     vi.resetModules();
